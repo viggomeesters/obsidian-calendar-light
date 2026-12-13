@@ -10,7 +10,16 @@ It does not:
 - read notes, count words or tasks;
 - keep an index of its own.
 
-Measured in a vault of 101,000 files: see the pull request that added the view for the numbers and the command used.
+Measured on 13 December 2026 in a vault of 101,400 files (Obsidian 1.12.7, macOS), as the time of `leaf.setViewState({ type: "calendar-light" })` on a sidebar tab: 22 ms the first time and about 4 ms after that; drawing a month again takes under 1 ms. The Calendar plugin 1.5.10 took 607 ms in the same tab.
+
+```js
+// In the developer console, with the calendar open:
+const leaf = app.workspace.getLeavesOfType("calendar-light")[0];
+await leaf.setViewState({ type: "empty" });
+const start = performance.now();
+await leaf.setViewState({ type: "calendar-light" });
+performance.now() - start;
+```
 
 ## Staying up to date
 
