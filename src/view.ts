@@ -4,6 +4,7 @@ import {
 	ItemView,
 	Keymap,
 	Menu,
+	Notice,
 	moment,
 	setIcon,
 	TFile,
@@ -39,6 +40,9 @@ export class CalendarView extends ItemView implements HoverParent {
 	private byPath = new Map<string, Cell[]>();
 	/** What the grid was drawn from; a change (new day, other settings) redraws it. */
 	private drawnFrom = "";
+	private closed = false;
+	/** Paths with the create question on screen, so a double click asks once. */
+	private asking = new Set<string>();
 
 	constructor(
 		leaf: WorkspaceLeaf,
@@ -126,6 +130,7 @@ export class CalendarView extends ItemView implements HoverParent {
 
 		// Vault events before the layout is ready are the initial file load: skip them.
 		this.app.workspace.onLayoutReady(() => {
+			if (this.closed) return;
 			this.registerEvent(
 				this.app.vault.on("create", (file) => this.refresh(file.path)),
 			);
@@ -136,6 +141,7 @@ export class CalendarView extends ItemView implements HoverParent {
 				this.app.vault.on("rename", (file: TAbstractFile, oldPath: string) => {
 					this.refresh(oldPath);
 					this.refresh(file.path);
+					this.markActive();
 				}),
 			);
 			this.registerEvent(
@@ -149,6 +155,11 @@ export class CalendarView extends ItemView implements HoverParent {
 				if (this.signature() !== this.drawnFrom) this.render();
 			}, 60_000),
 		);
+		return Promise.resolve();
+	}
+
+	onClose(): Promise<void> {
+		this.closed = true;
 		return Promise.resolve();
 	}
 
@@ -191,6 +202,11 @@ export class CalendarView extends ItemView implements HoverParent {
 		this.byPath.clear();
 
 		const root = this.contentEl;
+		// A redraw replaces the buttons: remember which one had the keyboard focus.
+		const focused = root.contains(root.doc.activeElement) ? root.doc.activeElement : null;
+		const navKey = focused?.getAttribute("data-nav");
+		const cellKey = focused?.getAttribute("data-cell");
+		const refocus = navKey ? `[data-nav="${navKey}"]` : cellKey ? `[data-cell="${cellKey}"]` : null;
 		root.empty();
 
 		const header = root.createDiv({ cls: "calendar-light-header" });
@@ -241,7 +257,9 @@ export class CalendarView extends ItemView implements HoverParent {
 					attr: { "aria-label": day.format("dddd D MMMM YYYY") },
 				});
 				el.toggleClass("is-adjacent", day.month() !== this.month.month());
-				el.toggleClass("is-today", day.format("YYYY-MM-DD") === todayKey);
+				const isToday = day.format("YYYY-MM-DD") === todayKey;
+				el.toggleClass("is-today", isToday);
+				if (isToday) el.setAttribute("aria-current", "date");
 				el.toggleClass("is-weekend", day.day() === 0 || day.day() === 6);
 				el.createSpan({
 					cls: "calendar-light-number",
@@ -251,6 +269,7 @@ export class CalendarView extends ItemView implements HoverParent {
 			}
 		}
 		this.markActive();
+		if (refocus) root.querySelector<HTMLElement>(refocus)?.focus();
 	}
 
 	private navButton(
@@ -329,17 +348,26 @@ export class CalendarView extends ItemView implements HoverParent {
 		const settings = this.periodOf(kind);
 		const noteDate = this.noteDate({ kind, date });
 		const path = pathFor(noteDate, settings);
-		let file = this.fileAt(path);
-		if (!file) {
-			if (this.plugin.settings.confirmBeforeCreate) {
-				const label = kind === "day" ? "daily" : "weekly";
-				const name = path.slice(path.lastIndexOf("/") + 1, -".md".length);
-				if (!(await confirmCreate(this.app, `New ${label} note`, name))) return;
+		if (this.asking.has(path)) return;
+		try {
+			let file = this.fileAt(path);
+			if (!file) {
+				if (this.plugin.settings.confirmBeforeCreate) {
+					const label = kind === "day" ? "daily" : "weekly";
+					const name = path.slice(path.lastIndexOf("/") + 1, -".md".length);
+					this.asking.add(path);
+					const yes = await confirmCreate(this.app, `New ${label} note`, name);
+					this.asking.delete(path);
+					if (!yes) return;
+				}
+				file = this.fileAt(path) ?? (await createNote(this.app, noteDate, settings));
 			}
-			file =
-				this.fileAt(path) ?? (await createNote(this.app, noteDate, settings));
+			await this.app.workspace.getLeaf(newLeaf).openFile(file, { active: true });
+		} catch (error) {
+			this.asking.delete(path);
+			const reason = error instanceof Error ? error.message : String(error);
+			new Notice(`Could not open ${path}: ${reason}`);
 		}
-		await this.app.workspace.getLeaf(newLeaf).openFile(file, { active: true });
 	}
 
 	private onContextMenu(event: MouseEvent): void {

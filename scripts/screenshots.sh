@@ -6,7 +6,8 @@
 #
 # It adds empty daily notes for a few days of December 2026 (only where none
 # exists), captures the view at 300 px wide in the dark and the light theme,
-# and then removes those notes and restores the theme.
+# and then removes those notes and restores the theme. The calendar shows the
+# real date: "today" is only on 13 December when run that day.
 set -eu
 [ $# -eq 1 ] || { echo "usage: scripts/screenshots.sh <vault name>" >&2; exit 1; }
 vault=$1
@@ -14,6 +15,13 @@ out="$(cd "$(dirname "$0")/.." && pwd)/docs/images"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 o() { obsidian "vault=$vault" "$@"; }
+
+# The third image clicks a day without a note: only safe when that asks first.
+ready=$(o eval code='(()=>{const v=app.workspace.getLeavesOfType("calendar-light")[0]?.view;const d=v?.plugin.daily.get();return String(!!d&&d.folder!==""&&d.format==="YYYY-MM-DD"&&v.plugin.settings.confirmBeforeCreate&&!app.vault.getAbstractFileByPath(d.folder+"/2026-12-15.md"))})()' | tail -1)
+[ "$ready" = "=> true" ] || {
+	echo "needs: the calendar open, Daily notes with a folder and format YYYY-MM-DD, 'Confirm before creating a note' on, and no note for 2026-12-15" >&2
+	exit 1
+}
 
 shot() { # <file> <obsidian|moonstone> <true|false: with the create question>
 	o eval code='(async()=>{
@@ -47,7 +55,9 @@ shot() { # <file> <obsidian|moonstone> <true|false: with the create question>
 		for(const m of s.hidden){m.style.visibility=""}
 		delete window.__cl; return "restored";
 	})()' >/dev/null
-	jq -r .data "$tmp/out.json" | base64 -d >"$out/$1"
+	jq -er .data "$tmp/out.json" 2>/dev/null | base64 -d >"$tmp/$1" || true
+	[ -s "$tmp/$1" ] || { echo "capture of $1 failed; docs/images/$1 left as it was" >&2; exit 1; }
+	mv "$tmp/$1" "$out/$1"
 	echo "wrote docs/images/$1"
 }
 

@@ -57,6 +57,7 @@ test("fillTemplate: date, title, formats, offsets, yesterday and tomorrow", () =
 	assert.equal(fill("{{time}} {{time:HH.mm}}"), "09:05 09.05");
 	assert.equal(fill("{{date+1d:YYYY-MM-DD}} {{date-1w}}"), "2026-12-14 2026-12-06");
 	assert.equal(fill("{{yesterday}} {{tomorrow}}"), "2026-12-12 2026-12-14");
+	assert.equal(fill("{{time+30m:HH:mm}} {{date+1M:YYYY-MM-DD}}"), "09:35 2027-01-13");
 	assert.equal(fill("{{ date : dddd }}"), "Sunday");
 });
 

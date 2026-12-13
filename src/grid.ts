@@ -65,9 +65,11 @@ const WEEKDAYS = [
 ];
 
 /**
- * Fills a note template the way the core Daily notes plugin and the Calendar
- * plugin do: {{date}}, {{time}}, {{title}}, {{date:FORMAT}}, {{date+1d:FORMAT}},
- * {{yesterday}}, {{tomorrow}} and, for weekly notes, {{monday:FORMAT}} and so on.
+ * Fills a note template with the variables of the Calendar plugin, a superset
+ * of the core Daily notes ones: {{date}}, {{time}}, {{title}}, {{date:FORMAT}},
+ * {{date+1d:FORMAT}}, {{yesterday}}, {{tomorrow}} and, for weekly notes,
+ * {{monday:FORMAT}} and so on. Unlike core, {{date}} is the note's own date in
+ * the note's format, also when the note is made for another day than today.
  * `date` is the day (or first day of the week) of the note, `now` the clock.
  */
 export function fillTemplate(
@@ -85,7 +87,7 @@ export function fillTemplate(
 		.replace(/{{\s*time\s*}}/gi, now.format("HH:mm"))
 		.replace(/{{\s*title\s*}}/gi, title)
 		.replace(
-			/{{\s*(?:date|time)\s*(?:([+-]\d+)([yqmwdhs]))?\s*(?::(.+?))?}}/gi,
+			/{{\s*(?:date|time)\s*(?:([+-]\d+)([yqmMwdhs]))?\s*(?::(.+?))?}}/gi,
 			(_match, delta?: string, unit?: string, custom?: string) => {
 				const shifted = stamped.clone();
 				if (delta && unit) shifted.add(parseInt(delta, 10), toUnit(unit));
@@ -107,28 +109,23 @@ export function fillTemplate(
 		);
 }
 
-type Unit =
-	| "years"
-	| "quarters"
-	| "months"
-	| "weeks"
-	| "days"
-	| "hours"
-	| "seconds";
+type Unit = "years" | "quarters" | "months" | "weeks" | "days" | "hours" | "minutes" | "seconds";
 
+/** As in Moment.js: `M` is months, `m` minutes. */
 function toUnit(letter: string): Unit {
 	switch (letter) {
 		case "y":
 			return "years";
 		case "q":
 			return "quarters";
-		case "m":
 		case "M":
 			return "months";
 		case "w":
 			return "weeks";
 		case "h":
 			return "hours";
+		case "m":
+			return "minutes";
 		case "s":
 			return "seconds";
 		default:

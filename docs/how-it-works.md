@@ -2,7 +2,7 @@
 
 ## What opening costs
 
-The view draws six weeks. For each of the 42 days and 6 week numbers it builds the path the note would have (`daily/2026-12-13.md`) and asks Obsidian whether that path exists (`vault.getAbstractFileByPath`, a lookup in a map). That is the whole cost: 48 lookups, whatever the size of the vault.
+The view draws six weeks. For each of the 42 days and 6 week numbers it builds the path the note would have (`daily/2026-12-13.md`) and asks Obsidian whether that path exists (`vault.getAbstractFileByPath`, a lookup in a map). That is the whole cost: at most 48 lookups, whatever the size of the vault.
 
 It does not:
 
@@ -24,11 +24,11 @@ Vault events during start-up are Obsidian loading the existing files; the view o
 
 ## Week start and week numbers
 
-The calendar uses the Moment.js locale that matches your system language (for example `en-GB`: weeks start on Monday, ISO week numbers), without changing Obsidian's own locale. Weekly note names are formatted in that same locale, so the number in the file name is the number in the grid. Daily note names are formatted in Obsidian's locale, as the core Daily notes plugin does.
+The calendar uses the Moment.js locale that matches your system language (for example `en-GB`: weeks start on Monday, ISO week numbers), without changing Obsidian's own locale. Weekly note names are formatted in that same locale, so the number in the file name is the number in the grid. This follows the device: on a device with another system language (for example `en-US`, where weeks start on Sunday) the same week can get another number, and so another weekly note. Use one system language on the devices that share a vault. Daily note names are formatted in Obsidian's locale, as the core Daily notes plugin does.
 
 ## Daily notes settings
 
-Format, folder and template come from the core Daily notes plugin. Obsidian has no public API for them: the plugin reads the live settings from the core plugin when it can and otherwise reads `daily-notes.json` in the configuration folder once at start-up. If neither is there it uses `YYYY-MM-DD` in the vault root without a template.
+Format, folder and template come from the core Daily notes plugin. Obsidian has no public API for them: while the core plugin is on, the calendar reads its live settings; while it is off, it reads `daily-notes.json` in the configuration folder once at start-up. If neither is there it uses `YYYY-MM-DD` in the vault root without a template.
 
 ## Source
 

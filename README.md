@@ -2,7 +2,7 @@
 
 A month calendar for your daily and weekly notes that opens instantly, however large your vault is.
 
-![The calendar in the sidebar of a dark theme: December 2026 with week numbers, today highlighted and dots under the days that have a daily note](docs/images/calendar-dark.png)
+![The calendar in the sidebar of a dark theme: December 2026 with week numbers, the current day highlighted and dots under the days that have a daily note](docs/images/calendar-dark.png)
 
 > Version 0.1.0, not released yet: install it from source (below). Tested on desktop (macOS).
 
@@ -45,7 +45,7 @@ Commands: **Open calendar**, **Open this week's note** and **Show the active dai
 
 ## Under the hood
 
-Opening the calendar does one path lookup per visible day and week (48 in total). It never lists a folder, never reads a note and does not count words. After that it updates a single dot when a note in view is created, renamed or deleted.
+Opening the calendar does one path lookup per visible day and week number (48 at most). It never lists a folder, never reads a note and does not count words. After that it updates a single dot when a note in view is created, renamed or deleted.
 
 - [How it works and what it reads](docs/how-it-works.md)
 - [Settings and template variables](docs/settings.md)

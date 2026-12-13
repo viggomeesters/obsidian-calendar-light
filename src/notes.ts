@@ -34,7 +34,8 @@ function toPeriod(raw: unknown): PeriodSettings | null {
 /**
  * The live settings of the core Daily notes plugin. Obsidian has no public
  * API for them, so this reads the plugin instance defensively; null when it
- * is not there (plugin off, or a future Obsidian that moved it).
+ * is not there or switched off (its options are only loaded when it is on),
+ * or when a future Obsidian moved it.
  */
 function liveDailySettings(app: App): PeriodSettings | null {
 	const internal: unknown = (app as unknown as Record<string, unknown>)
@@ -46,6 +47,7 @@ function liveDailySettings(app: App): PeriodSettings | null {
 		getById as (this: unknown, id: string) => unknown
 	).call(internal, "daily-notes");
 	if (typeof plugin !== "object" || plugin === null) return null;
+	if ((plugin as Record<string, unknown>).enabled !== true) return null;
 	const instance: unknown = (plugin as Record<string, unknown>).instance;
 	if (typeof instance !== "object" || instance === null) return null;
 	return toPeriod((instance as Record<string, unknown>).options);
@@ -96,20 +98,26 @@ async function readTemplate(app: App, template: string): Promise<string> {
 	return "";
 }
 
-/** Creates the note for `date` from its template, with its folders. */
-export async function createNote(
-	app: App,
-	date: Moment,
-	settings: PeriodSettings,
-): Promise<TFile> {
-	const name = date.format(settings.format);
+const creating = new Map<string, Promise<TFile>>();
+
+/**
+ * Creates the note for `date` from its template, with its folders. A second
+ * call for the same path while the first is still busy gets the same note.
+ */
+export function createNote(app: App, date: Moment, settings: PeriodSettings): Promise<TFile> {
 	const path = pathFor(date, settings);
+	let pending = creating.get(path);
+	if (!pending) {
+		pending = create(app, date, settings, path).finally(() => creating.delete(path));
+		creating.set(path, pending);
+	}
+	return pending;
+}
+
+async function create(app: App, date: Moment, settings: PeriodSettings, path: string): Promise<TFile> {
 	const folder = path.slice(0, Math.max(0, path.lastIndexOf("/")));
-	if (folder && !app.vault.getAbstractFileByPath(folder))
-		await app.vault.createFolder(folder);
+	if (folder && !app.vault.getAbstractFileByPath(folder)) await app.vault.createFolder(folder);
 	const template = await readTemplate(app, settings.template);
-	return app.vault.create(
-		path,
-		fillTemplate(template, noteTitle(name), date, settings.format, moment()),
-	);
+	const title = noteTitle(date.format(settings.format));
+	return app.vault.create(path, fillTemplate(template, title, date, settings.format, moment()));
 }

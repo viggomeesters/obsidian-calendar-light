@@ -19,8 +19,8 @@ A new note is its template with these variables filled in:
 | `{{title}}`, `{{date}}` | The note name, for example `2026-12-13` |
 | `{{time}}` | The time now, `HH:mm` |
 | `{{date:FORMAT}}`, `{{time:FORMAT}}` | The note's date with the time now, in a Moment.js format |
-| `{{date+1d:FORMAT}}`, `{{date-1w}}` | The same, shifted; units `y q m w d h s` |
+| `{{date+1d:FORMAT}}`, `{{date-1w}}` | The same, shifted; units `y` years, `q` quarters, `M` months, `w` weeks, `d` days, `h` hours, `m` minutes, `s` seconds |
 | `{{yesterday}}`, `{{tomorrow}}` | The day before and after, in the note's format |
 | `{{monday:FORMAT}}` … `{{sunday:FORMAT}}` | That day of the week, for weekly notes |
 
-Templater and other template plugins are not run.
+These are the variables of the Calendar plugin. One difference with the core Daily notes command: `{{date}}` is the date of the note in the note's own format, also for a note you create for another day. The plugin does not run Templater itself; a template plugin that acts on every new note still sees this one.

@@ -14,6 +14,11 @@ class ConfirmModal extends Modal {
 
 	onOpen(): void {
 		this.setTitle(this.heading);
+		this.scope.register([], "Enter", () => {
+			this.answer = true;
+			this.close();
+			return false;
+		});
 		this.contentEl.createEl("p", {
 			text: `${this.noteName} does not exist yet. Create it?`,
 		});
