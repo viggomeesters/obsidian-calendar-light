@@ -1,0 +1,138 @@
+.calendar-light {
+	padding: var(--size-4-2) var(--size-4-3) var(--size-4-3);
+	container-type: inline-size;
+}
+
+.calendar-light-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--size-4-2);
+	margin-bottom: var(--size-4-2);
+}
+
+.calendar-light-title {
+	display: flex;
+	align-items: baseline;
+	gap: var(--size-4-1);
+	font-size: var(--font-ui-large);
+	font-weight: var(--font-semibold);
+	white-space: nowrap;
+	overflow: hidden;
+}
+
+.calendar-light-year {
+	color: var(--text-accent);
+	font-weight: var(--font-normal);
+}
+
+.calendar-light-nav {
+	display: flex;
+	align-items: center;
+	flex: none;
+}
+
+.calendar-light .calendar-light-nav button {
+	box-shadow: none;
+	background-color: transparent;
+	height: auto;
+}
+
+.calendar-light-today {
+	font-size: var(--font-ui-smaller);
+	font-weight: var(--font-medium);
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.calendar-light-grid {
+	width: 100%;
+	table-layout: fixed;
+	border-collapse: collapse;
+}
+
+.calendar-light-grid th {
+	padding: var(--size-2-2) 0;
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+	font-weight: var(--font-medium);
+	text-align: center;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.calendar-light-grid td {
+	padding: 1px;
+}
+
+.calendar-light .calendar-light-cell {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 2px;
+	width: 100%;
+	height: auto;
+	min-height: 2.2em;
+	padding: var(--size-2-2) 0;
+	border: 1px solid transparent;
+	border-radius: var(--radius-s);
+	box-shadow: none;
+	background-color: transparent;
+	color: var(--text-normal);
+	font-size: var(--font-ui-small);
+	font-variant-numeric: tabular-nums;
+	line-height: 1;
+	cursor: var(--cursor);
+}
+
+.calendar-light .calendar-light-cell:hover {
+	background-color: var(--background-modifier-hover);
+}
+
+.calendar-light .calendar-light-cell:focus-visible {
+	box-shadow: 0 0 0 2px var(--background-modifier-border-focus);
+}
+
+.calendar-light .calendar-light-cell.is-weekend {
+	color: var(--text-muted);
+}
+
+.calendar-light .calendar-light-cell.is-adjacent {
+	color: var(--text-faint);
+}
+
+.calendar-light .calendar-light-cell.is-today {
+	color: var(--text-accent);
+	font-weight: var(--font-bold);
+	background-color: var(--background-modifier-hover);
+}
+
+.calendar-light .calendar-light-cell.is-active {
+	border-color: var(--interactive-accent);
+}
+
+.calendar-light .calendar-light-week {
+	color: var(--text-faint);
+	font-size: var(--font-ui-smaller);
+}
+
+.calendar-light-grid.has-weeks td:first-child {
+	border-right: 1px solid var(--background-modifier-border);
+	padding-right: var(--size-2-1);
+}
+
+.calendar-light-dot {
+	width: 4px;
+	height: 4px;
+	border-radius: 50%;
+	background-color: transparent;
+}
+
+.calendar-light .calendar-light-cell.has-note .calendar-light-dot {
+	background-color: var(--text-muted);
+}
+
+.calendar-light .calendar-light-cell.has-note.is-today .calendar-light-dot {
+	background-color: var(--text-accent);
+}

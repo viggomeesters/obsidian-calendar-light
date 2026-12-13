@@ -1,0 +1,10 @@
+{
+  "id": "calendar-light",
+  "name": "Calendar Light",
+  "version": "0.1.0",
+  "minAppVersion": "1.8.7",
+  "description": "A fast month calendar for daily and weekly notes in the sidebar.",
+  "author": "viggomeesters",
+  "authorUrl": "https://github.com/viggomeesters",
+  "isDesktopOnly": false
+}
