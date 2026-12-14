@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-14
+
 ### Added
 
 - Month calendar in the sidebar with previous month, next month and Today; the week starts by the system language and shows week numbers (#1).
