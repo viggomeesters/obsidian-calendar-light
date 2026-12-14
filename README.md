@@ -2,9 +2,13 @@
 
 A month calendar for your daily and weekly notes that opens instantly, however large your vault is.
 
+<p align="center">
+  <a href="https://github.com/viggomeesters/obsidian-calendar-light/releases/latest"><strong>Download the latest release</strong></a> · <a href="#get-started">Get started</a> · <a href="docs/how-it-works.md">How it works</a> · <a href="LICENSE">MIT license</a>
+</p>
+
 ![The calendar in the sidebar of a dark theme: December 2026 with week numbers, the current day highlighted and dots under the days that have a daily note](docs/images/calendar-dark.png)
 
-> Version 0.1.0, not released yet: install it from source (below). Tested on desktop (macOS).
+> Needs Obsidian 1.8.7 or later. Tested on desktop (macOS).
 
 ## See it
 
@@ -27,9 +31,11 @@ You keep daily notes and want a small calendar in the sidebar to move between th
 
 ## Get started
 
-1. Build the plugin: `npm ci && npm run build`.
-2. Copy `main.js`, `manifest.json` and `styles.css` to `<your vault>/.obsidian/plugins/calendar-light/`.
-3. Turn on **Calendar Light** under *Settings → Community plugins*. The calendar opens in the right sidebar; drag it where you want it.
+1. Download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/viggomeesters/obsidian-calendar-light/releases/latest).
+2. Make the folder `<your vault>/.obsidian/plugins/calendar-light/` and put the three files in it. `.obsidian` is a hidden folder.
+3. In *Settings → Community plugins*, turn on community plugins if they are off, reload the list of installed plugins and turn on **Calendar Light**. The calendar opens in the right sidebar; drag it where you want it.
+
+The plugin is not in the community plugin list yet. To build it yourself: `npm ci && npm run build`.
 
 Then:
 
@@ -53,7 +59,7 @@ Opening the calendar does one path lookup per visible day and week number (48 at
 
 ## Status and privacy
 
-Version 0.1.0 is the first version and has no release yet; see the [changelog](CHANGELOG.md). Coming from the Calendar plugin: the dots here mean "has a note", not a word count, and the week start always follows your system language.
+Version 0.1.0 is the first release; see the [changelog](CHANGELOG.md). Coming from the Calendar plugin: the dots here mean "has a note", not a word count, and the week start always follows your system language.
 
 No network access and no telemetry. The plugin reads the settings of the core Daily notes plugin and your note templates, and writes only the notes you ask it to create.
 
