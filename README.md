@@ -31,11 +31,11 @@ You keep daily notes and want a small calendar in the sidebar to move between th
 
 ## Get started
 
-1. Download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/viggomeesters/obsidian-calendar-light/releases/latest).
-2. Make the folder `<your vault>/.obsidian/plugins/calendar-light/` and put the three files in it. `.obsidian` is a hidden folder.
-3. In *Settings → Community plugins*, turn on community plugins if they are off, reload the list of installed plugins and turn on **Calendar Light**. The calendar opens in the right sidebar; drag it where you want it.
+1. In Obsidian, open *Settings → Community plugins* and turn on community plugins if they are off.
+2. Choose **Browse** and search for "Calendar Light", or open its [page in the community directory](https://community.obsidian.md/plugins/calendar-light).
+3. Choose **Install**, then **Enable**. The calendar opens in the right sidebar; drag it where you want it.
 
-The plugin is not in the community plugin list yet. To build it yourself: `npm ci && npm run build`.
+By hand instead: put `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/viggomeesters/obsidian-calendar-light/releases/latest) in `<your vault>/.obsidian/plugins/calendar-light/` (`.obsidian` is a hidden folder), reload the list of installed plugins and turn on **Calendar Light**. To build it yourself: `npm ci && npm run build`.
 
 Then:
 
@@ -59,7 +59,7 @@ Opening the calendar does one path lookup per visible day and week number (48 at
 
 ## Status and privacy
 
-Version 0.1.0 is the first release; see the [changelog](CHANGELOG.md). Coming from the Calendar plugin: the dots here mean "has a note", not a word count, and the week start always follows your system language.
+See the [changelog](CHANGELOG.md) for what each version brought. Coming from the Calendar plugin: the dots here mean "has a note", not a word count, and the week start always follows your system language.
 
 No network access and no telemetry. The plugin reads the settings of the core Daily notes plugin and your note templates, and writes only the notes you ask it to create.
 
