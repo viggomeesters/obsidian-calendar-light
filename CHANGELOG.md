@@ -4,6 +4,16 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-15
+
+### Changed
+
+- The README installs from the community plugin catalog first; the manual install is the alternative (#15).
+
+### Fixed
+
+- Calls to Obsidian's `moment` are typed with or without `esModuleInterop`, which clears the type-safety warnings of the community review; no change in behaviour (#15).
+
 ## [0.1.0] - 2026-12-14
 
 ### Added

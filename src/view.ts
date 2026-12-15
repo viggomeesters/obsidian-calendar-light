@@ -5,7 +5,6 @@ import {
 	Keymap,
 	Menu,
 	Notice,
-	moment,
 	setIcon,
 	TFile,
 	type HoverParent,
@@ -16,6 +15,7 @@ import {
 import type { Moment } from "moment";
 import { dateOfPath, monthGrid, pickLocale } from "./grid.ts";
 import type CalendarLight from "./main.ts";
+import { moment } from "./moment.ts";
 import { createNote, pathFor, type PeriodSettings } from "./notes.ts";
 import { confirmCreate } from "./confirm.ts";
 

@@ -19,4 +19,4 @@ Verify downloaded assets with `shasum -a 256 -c SHA256SUMS.txt`.
 
 ## Community plugins
 
-Submitting to the community directory is a separate decision of the maintainer, after `./scripts/check.sh --release` is green and the id `calendar-light` is still free.
+The plugin is in the [community directory](https://community.obsidian.md/plugins/calendar-light) under the id `calendar-light`. Obsidian offers a new version to users from its GitHub release and the `manifest.json` on `main`, so check each release with `./scripts/check.sh --release`.

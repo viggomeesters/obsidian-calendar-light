@@ -1,7 +1,8 @@
 // Where daily and weekly notes live, and how one is made.
-import { moment, normalizePath, Notice, TFile, type App } from "obsidian";
+import { normalizePath, Notice, TFile, type App } from "obsidian";
 import type { Moment } from "moment";
 import { fillTemplate, notePath, noteTitle } from "./grid.ts";
+import { moment } from "./moment.ts";
 
 export interface PeriodSettings {
 	format: string;
