@@ -1,6 +1,6 @@
 {
 	"name": "obsidian-calendar-light",
-	"version": "0.1.1",
+	"version": "0.1.2",
 	"private": true,
 	"description": "A fast month calendar for daily and weekly notes in the sidebar.",
 	"license": "MIT",
