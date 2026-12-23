@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-23
+
+### Fixed
+
+- On Obsidian 1.16 and later the day and week context menu no longer shows "Open in new tab" twice: the calendar's own item sits in the menu's open section, so Obsidian adds no second copy (#22).
+
 ## [0.1.1] - 2026-12-15
 
 ### Changed

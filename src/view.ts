@@ -18,6 +18,7 @@ import type CalendarLight from "./main.ts";
 import { moment } from "./moment.ts";
 import { createNote, pathFor, type PeriodSettings } from "./notes.ts";
 import { confirmCreate } from "./confirm.ts";
+import { addOpenInNewTab } from "./menu.ts";
 
 export const VIEW_TYPE = "calendar-light";
 
@@ -376,12 +377,7 @@ export class CalendarView extends ItemView implements HoverParent {
 		if (!file) return;
 		event.preventDefault();
 		const menu = new Menu();
-		menu.addItem((item) =>
-			item
-				.setTitle("Open in new tab")
-				.setIcon("file-plus")
-				.onClick(() => void this.app.workspace.getLeaf("tab").openFile(file)),
-		);
+		addOpenInNewTab(menu, () => void this.app.workspace.getLeaf("tab").openFile(file));
 		this.app.workspace.trigger("file-menu", menu, file, VIEW_TYPE);
 		menu.showAtMouseEvent(event);
 	}
